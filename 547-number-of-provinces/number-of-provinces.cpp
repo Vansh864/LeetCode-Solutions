@@ -1,47 +1,26 @@
 class Solution {
 public:
-    int findCircleNum(vector<vector<int>>& isConnected) {
+    void dfs(vector<vector<int>>& isConnected, vector<bool>& vis, int num) {
         int n = isConnected.size();
-        vector<unordered_set<int>> vec;
         for(int i = 0; i < n; i++) {
-            for(int j = 0; j <= i; j++) {
-                if(isConnected[i][j] == 1) {
-                    bool check = false;
-                    int k = 0;
-                    for(k = 0; k < vec.size(); k++) {
-                        unordered_set<int> &s = vec[k];
-                        if(s.find(i) != s.end() || s.find(j) != s.end()) {
-                            check = true;
-                            break;
-                        }
-                    }
-                    if(!check) {
-                        vec.push_back({i, j});
-                        continue;
-                    }
-                    check = false;
-                    int l;
-                    for(l = k + 1; l < vec.size(); l++) {
-                        unordered_set<int> &s = vec[l];
-                        if(s.find(i) != s.end() || s.find(j) != s.end()) {
-                            check = true;
-                            break;
-                        }
-                    }
-                    if(check) {
-                        vec[k].insert(vec[l].begin(), vec[l].end());
-                        vec.erase(vec.begin() + l);
-                    } else {
-                        vec[k].insert(i);
-                        vec[k].insert(j);
-                    }
-                }
+            if(isConnected[num][i] && !vis[i]) {
+                vis[i] = true;
+                dfs(isConnected, vis, i);
             }
         }
-        int temp = 0;
-        for(unordered_set<int> &s : vec) {
-            temp += s.size();
+    }
+
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        int n = isConnected.size();
+        int ans = 0;
+        vector<bool> vis(n, false);
+        for(int i = 0; i < n ; i++) {
+            if(!vis[i]) {
+                vis[i] = true;
+                ans++;
+                dfs(isConnected, vis, i);
+            }
         }
-        return vec.size() + n - temp;
+        return ans;
     }
 };
