@@ -3,7 +3,7 @@ public:
     void dfs(vector<vector<int>>& image, int init, int color, int sr, int sc) {
         image[sr][sc] = color;
 
-        vector<vector<int>> dir = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+        static constexpr int dir[4][2] = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
 
         for(auto &d : dir) {
             int nr = sr + d[0];
